@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Duck 'N Weave</title>
+<link rel="icon" href="duck.png">
+<meta name="description" content="A new river every day, the same one for everyone. Can you beat your friend?">
+<meta property="og:title" content="Duck 'N Weave">
+<meta property="og:description" content="A new river every day, the same one for everyone. Can you beat your friend?">
+<meta property="og:image" content="https://sketchycoregames.github.io/duck.png">
+<meta property="og:url" content="https://sketchycoregames.github.io/play">
+<meta property="og:type" content="website">
+<style>
+body { margin: 0; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #fdd309; color: #1e1a14; font: 18px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; text-align: center; }
+main { padding: 24px 20px; max-width: 420px; }
+img { width: 128px; height: 128px; border-radius: 28px; }
+h1 { margin: 16px 0 4px; font-size: 34px; line-height: 1.15; }
+p { margin: 0 0 20px; }
+.button { display: block; margin: 12px auto; padding: 15px 20px; max-width: 280px; border-radius: 16px; background: #1e1a14; color: #fff8d6; font-weight: 700; text-decoration: none; }
+.button:focus-visible { outline: 3px solid #a33c00; outline-offset: 3px; }
+#soon { font-weight: 700; font-size: 21px; margin-bottom: 4px; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+<img src="duck.png" alt="">
+<h1>Duck 'N Weave</h1>
+<p>A new river every day, the same one for everyone. Can you beat your friend?</p>
+<a class="button" id="android" href="https://play.google.com/store/apps/details?id=com.sketchygames.ducknweave">Get it on Google Play</a>
+<a class="button" id="apple" hidden>Get it on the App Store</a>
+<p id="soon">Coming soon to iPhone</p>
+</main>
+<script>
+// The game's page in the App Store. While it is empty, iPhones see "Coming soon to iPhone".
+const APP_STORE = "";
+
+function phone(agent, touches) {
+  if (/android/i.test(agent)) return "android";
+  // An iPad says it is a Mac, but no Mac has a touch screen.
+  if (/iphone|ipad|ipod/i.test(agent) || (/macintosh/i.test(agent) && touches > 1)) return "apple";
+  return "other";
+}
+
+// Shows what fits the device, and returns the store to go to, or "".
+function arrange(kind, appStore) {
+  const android = document.getElementById("android"), apple = document.getElementById("apple"), soon = document.getElementById("soon");
+  android.hidden = kind === "apple";
+  apple.hidden = kind === "android" || !appStore;
+  soon.hidden = kind === "android" || !!appStore;
+  if (appStore) apple.href = appStore;
+  return kind === "android" ? android.href : kind === "apple" ? appStore : "";
+}
+
+const store = arrange(phone(navigator.userAgent, navigator.maxTouchPoints), APP_STORE);
+if (store) location.replace(store); // the buttons stay for apps that do not follow this
+</script>
+</body>
+</html>
