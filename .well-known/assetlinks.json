@@ -1,0 +1,14 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.sketchygames.ducknweave",
+      "sha256_cert_fingerprints": [
+        "4C:80:2F:2E:54:C8:83:F5:D4:31:C1:12:7D:B7:25:B6:31:91:69:9A:95:3B:0C:C1:89:B7:46:20:AA:20:CF:28",
+        "41:87:A8:53:7E:07:06:C8:F4:EB:09:1F:FE:77:9E:36:18:79:49:AC:2D:5B:D7:C8:04:0E:55:CF:CF:43:BC:1E",
+        "C9:F8:45:0B:26:6F:24:F8:7B:0A:A8:5E:49:44:58:78:DD:82:5D:5B:D5:17:8F:B5:5E:A2:EB:37:17:A8:11:3F"
+      ]
+    }
+  }
+]
